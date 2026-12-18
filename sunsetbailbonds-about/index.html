@@ -260,16 +260,25 @@ h1.hero__h1{ font-family:var(--ui); font-size:11.5px; font-weight:800; letter-sp
   padding:20px; max-width:min(720px,92vw); max-height:88vh; overflow:auto;
   box-shadow:0 30px 70px -20px rgba(8,36,56,.5); }
 .licmodal__box img{ display:block; width:100%; height:auto; border-radius:var(--r-sm); }
-/* inset, not poking outside the box -- a negative offset could land above
-   y=0 (off-screen, nothing to click) on a short viewport once the box's
-   own height pushed it there */
-.licmodal__close,
+/* findmodal__close sits inset -- its content is our own markup, nothing
+   crowds that corner. licmodal__close is different: the image behind it is
+   a scanned license document with its own baked-in text (issuance date etc)
+   right up to the edges, so an inset button always covers something. Fixed
+   to the viewport instead of the box keeps it clear of the document and
+   immune to the box's own height (a `position:absolute` offset outside the
+   box could land above y=0 -- off-screen, nothing to click -- on a short
+   viewport once a tall box pushed it there). */
 .findmodal__close{ position:absolute; top:14px; right:14px; width:34px; height:34px;
   border-radius:50%; background:var(--navy); color:#fff; border:0;
   font-size:19px; line-height:1; cursor:pointer; display:flex; align-items:center;
   justify-content:center; box-shadow:0 6px 16px rgba(8,36,56,.35); z-index:2; }
-.licmodal__close:hover,
 .findmodal__close:hover{ background:var(--gold-deep); }
+
+.licmodal__close{ position:fixed; top:28px; right:28px; width:34px; height:34px;
+  border-radius:50%; background:var(--navy); color:#fff; border:0;
+  font-size:19px; line-height:1; cursor:pointer; display:flex; align-items:center;
+  justify-content:center; box-shadow:0 6px 16px rgba(8,36,56,.35); z-index:201; }
+.licmodal__close:hover{ background:var(--gold-deep); }
 
 .findmodal__box{ position:relative; background:#fff; border-radius:var(--r);
   padding:36px; max-width:min(480px,92vw); max-height:88vh; overflow:auto;
@@ -295,6 +304,7 @@ h1.hero__h1{ font-family:var(--ui); font-size:11.5px; font-weight:800; letter-sp
 
 @media (max-width:680px){
   .licmodal__box{ padding:14px; }
+  .licmodal__close{ top:16px; right:16px; }
   .findmodal__box{ padding:26px 22px; }
   .findform__row{ grid-template-columns:1fr; gap:16px; }
 }
@@ -363,6 +373,9 @@ h1.hero__h1{ font-family:var(--ui); font-size:11.5px; font-weight:800; letter-sp
 .tile--d .tile__veil{ background:rgba(28,174,234,.20); }
 .tile--e .tile__veil{ background:rgba(217,162,27,.22); }
 .tile--f .tile__veil{ background:rgba(27,94,156,.20); }
+.tile--g .tile__veil{ background:rgba(28,174,234,.20); }
+.tile--h .tile__veil{ background:rgba(217,162,27,.22); }
+.tile--i .tile__veil{ background:rgba(27,94,156,.20); }
 /* dark foot: carries the text, leaves the top of the photograph alone */
 .tile::after{ content:""; position:absolute; inset:auto 0 0 0; height:78%;
   background:linear-gradient(to top, rgba(8,36,56,.92) 0%, rgba(8,36,56,.58) 34%,
@@ -507,7 +520,16 @@ a.gbadge:hover{ border-color:var(--gold); transform:translateY(-2px); }
 .post:hover .post__img svg{ transform:scale(1.05); }
 .post h3{ font-size:16px; margin:20px 0 10px; letter-spacing:.03em; line-height:1.3; }
 .post p{ font-size:14px; color:var(--muted); flex:1; }
-.post .btn{ margin-top:18px; align-self:flex-start; }
+/* a plain text link, not a button -- the whole card is already the clickable
+   target, so a pill here just duplicated that affordance */
+.post__more{ margin-top:18px; align-self:flex-start; display:inline-flex; align-items:center; gap:7px;
+  font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:var(--gold-deep); }
+.post__more::after{ content:"\2192"; font-size:14px; letter-spacing:0; transition:transform .2s ease; }
+.post:hover .post__more::after{ transform:translateX(4px); }
+@media (prefers-reduced-motion:reduce){
+  .post__more::after{ transition:none; }
+  .post:hover .post__more::after{ transform:none; }
+}
 
 /* ==========================================================================
    SEO TEXT

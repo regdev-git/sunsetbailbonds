@@ -259,16 +259,25 @@ h1.hero__h1{ font-family:var(--ui); font-size:11.5px; font-weight:800; letter-sp
   padding:20px; max-width:min(720px,92vw); max-height:88vh; overflow:auto;
   box-shadow:0 30px 70px -20px rgba(8,36,56,.5); }
 .licmodal__box img{ display:block; width:100%; height:auto; border-radius:var(--r-sm); }
-/* inset, not poking outside the box -- a negative offset could land above
-   y=0 (off-screen, nothing to click) on a short viewport once the box's
-   own height pushed it there */
-.licmodal__close,
+/* findmodal__close sits inset -- its content is our own markup, nothing
+   crowds that corner. licmodal__close is different: the image behind it is
+   a scanned license document with its own baked-in text (issuance date etc)
+   right up to the edges, so an inset button always covers something. Fixed
+   to the viewport instead of the box keeps it clear of the document and
+   immune to the box's own height (a `position:absolute` offset outside the
+   box could land above y=0 -- off-screen, nothing to click -- on a short
+   viewport once a tall box pushed it there). */
 .findmodal__close{ position:absolute; top:14px; right:14px; width:34px; height:34px;
   border-radius:50%; background:var(--navy); color:#fff; border:0;
   font-size:19px; line-height:1; cursor:pointer; display:flex; align-items:center;
   justify-content:center; box-shadow:0 6px 16px rgba(8,36,56,.35); z-index:2; }
-.licmodal__close:hover,
 .findmodal__close:hover{ background:var(--gold-deep); }
+
+.licmodal__close{ position:fixed; top:28px; right:28px; width:34px; height:34px;
+  border-radius:50%; background:var(--navy); color:#fff; border:0;
+  font-size:19px; line-height:1; cursor:pointer; display:flex; align-items:center;
+  justify-content:center; box-shadow:0 6px 16px rgba(8,36,56,.35); z-index:201; }
+.licmodal__close:hover{ background:var(--gold-deep); }
 
 .findmodal__box{ position:relative; background:#fff; border-radius:var(--r);
   padding:36px; max-width:min(480px,92vw); max-height:88vh; overflow:auto;
@@ -294,6 +303,7 @@ h1.hero__h1{ font-family:var(--ui); font-size:11.5px; font-weight:800; letter-sp
 
 @media (max-width:680px){
   .licmodal__box{ padding:14px; }
+  .licmodal__close{ top:16px; right:16px; }
   .findmodal__box{ padding:26px 22px; }
   .findform__row{ grid-template-columns:1fr; gap:16px; }
 }
